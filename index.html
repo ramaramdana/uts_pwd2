@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UNINDRA - Halaman Demo</title>
+  <style>
+    :root {
+      --bg: #fff8b0; /* latar kuning */
+      --border-outer: 3px solid #000;
+      --thin: 1px solid #333;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: #111;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 12px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 24px;
+      color: blue;
+      font-weight: bold;
+    }
+
+    .title .address {
+      margin-top: 6px;
+      font-size: 18px;
+      color: red;
+      height: 24px;
+      overflow: hidden;
+    }
+
+    /* Animasi alamat berjalan kiri–kanan */
+    .marquee {
+      display: inline-block;
+      white-space: nowrap;
+      animation: slideLR 6s linear infinite alternate;
+    }
+
+    @keyframes slideLR {
+      from {
+        transform: translateX(-30px);
+      }
+      to {
+        transform: translateX(30px);
+      }
+    }
+
+    /* Garis tebal pemisah */
+    hr.separator {
+      border: none;
+      border-top: 5px solid black;
+      margin: 20px auto;
+      width: 90%;
+    }
+
+    /* Tabel Nama/NPM */
+    .card {
+      width: 75%;
+      margin: 10px auto;
+      border: var(--border-outer);
+      border-collapse: collapse;
+    }
+
+    .card table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .card th,
+    .card td {
+      border: var(--thin);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .card th {
+      width: 30%;
+      background: #f4f4f4;
+    }
+
+    /* Tombol Simpan */
+    .controls {
+      margin: 16px 0 20px;
+    }
+
+    button {
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid #333;
+      background: #eee;
+      border-radius: 4px;
+    }
+
+    .saved-info {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #0a5;
+    }
+
+    /* Daftar Program Studi */
+    .lists {
+      width: 75%;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .lists h4 {
+      margin-bottom: 5px;
+    }
+
+    ol {
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 620px) {
+      .header {
+        flex-direction: column;
+      }
+      .card,
+      .lists {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <img
+        class="logo"
+        src="universitas-indraprasta-pgri-seeklogo.png"
+        alt="Logo UNINDRA"
+      />
+      <div class="title">
+        <h1>UNIVERSITAS INDRAPRASTA PGRI<br />(UNINDRA)</h1>
+        <div class="address">
+          <span class="marquee">Jl. Nangka No.58 Tanjung Barat - JakSel</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="separator" />
+
+    <!-- Form Nama & NPM -->
+    <div class="card">
+      <table>
+        <tr>
+          <th>Nama</th>
+          <td>
+            <input
+              id="nama"
+              type="text"
+              placeholder="Nama Anda masing-masing"
+              style="width: 96%; padding: 6px; font-size: 14px"
+            />
+          </td>
+        </tr>
+        <tr>
+          <th>NPM</th>
+          <td>
+            <input
+              id="npm"
+              type="text"
+              placeholder="NPM Anda masing-masing"
+              style="width: 96%; padding: 6px; font-size: 14px"
+            />
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Tombol Simpan -->
+    <div class="controls">
+      <button id="saveBtn" type="button">SIMPAN</button>
+      <div id="saved" class="saved-info"></div>
+    </div>
+
+    <!-- Daftar FTIK dan MPd (MPd di bawah FTIK) -->
+    <div class="lists">
+      <h4>FTIK :</h4>
+      <ol>
+        <li>Informatika</li>
+        <li>Teknik Arsitektur</li>
+        <li>Teknik Industri</li>
+      </ol>
+
+      <h4>MPd :</h4>
+      <ol>
+        <li>Matematika</li>
+        <li>Fisika</li>
+        <li>Biologi</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // Fungsi penyimpanan ke localStorage
+    document.addEventListener("DOMContentLoaded", () => {
+      const namaInput = document.getElementById("nama");
+      const npmInput = document.getElementById("npm");
+      const savedMsg = document.getElementById("saved");
+      const btn = document.getElementById("saveBtn");
+
+      // muat data lama
+      const data = localStorage.getItem("unindra_form");
+      if (data) {
+        try {
+          const obj = JSON.parse(data);
+          if (obj.nama) namaInput.value = obj.nama;
+          if (obj.npm) npmInput.value = obj.npm;
+          savedMsg.textContent = "Data sebelumnya berhasil dimuat.";
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+
+      btn.addEventListener("click", () => {
+        const nama = namaInput.value.trim();
+        const npm = npmInput.value.trim();
+
+        if (!nama || !npm) {
+          savedMsg.style.color = "red";
+          savedMsg.textContent = "Isi Nama dan NPM terlebih dahulu.";
+          return;
+        }
+
+        localStorage.setItem("unindra_form", JSON.stringify({ nama, npm }));
+        savedMsg.style.color = "#0a5";
+        savedMsg.textContent = "Data berhasil disimpan di localStorage.";
+      });
+    });
+  </script>
+</body>
+</html>
